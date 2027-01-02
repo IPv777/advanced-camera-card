@@ -23,6 +23,7 @@ import {
   isPointInBox,
   isSuperset,
   isTruthy,
+  prefersReducedMotion,
   prettifyTitle,
   recursivelyMergeObjectsConcatenatingArraysUniquely,
   recursivelyMergeObjectsNotArrays,
@@ -213,6 +214,25 @@ describe('isHoverableDevice', () => {
   it('should return not hoverable', () => {
     stubMatchMedia().mockReturnValue(<MediaQueryList>{ matches: false });
     expect(isHoverableDevice()).toBeFalsy();
+  });
+});
+
+// @vitest-environment jsdom
+describe('prefersReducedMotion', () => {
+  afterAll(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('should return reduced motion preferred', () => {
+    const matchMedia = stubMatchMedia();
+    matchMedia.mockReturnValue(<MediaQueryList>{ matches: true });
+    expect(prefersReducedMotion()).toBeTruthy();
+    expect(matchMedia).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)');
+  });
+  it('should return reduced motion not preferred', () => {
+    stubMatchMedia().mockReturnValue(<MediaQueryList>{ matches: false });
+    expect(prefersReducedMotion()).toBeFalsy();
   });
 });
 

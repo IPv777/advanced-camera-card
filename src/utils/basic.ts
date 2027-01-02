@@ -172,6 +172,13 @@ export const isHoverableDevice = (): boolean =>
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /**
+ * Determine if the user prefers reduced motion.
+ * @returns `true` if the user prefers reduced motion, `false` otherwise.
+ */
+export const prefersReducedMotion = (): boolean =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
  * Run a function in idle periods. If idle callbacks are not supported (e.g.
  * Safari) the callback is run immediately.
  * @param func The function to call.

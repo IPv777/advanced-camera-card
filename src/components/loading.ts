@@ -10,6 +10,7 @@ import { customElement, property } from 'lit/decorators.js';
 
 import loadingStyle from '../scss/loading.scss?inline';
 import type { EffectName, EffectsManagerInterface } from '../types';
+import { prefersReducedMotion } from '../utils/basic.js';
 import { getReleaseVersion, getUnreleasedBuildDate } from '../utils/build-info.js';
 import { formatDateTime } from '../utils/date/localized.js';
 
@@ -70,7 +71,9 @@ export class AdvancedCameraCardLoading extends LitElement {
 
   protected updated(): void {
     const effect = getDateEffect();
-    if (!effect) {
+    if (!effect || prefersReducedMotion()) {
+      // The date-based effects are purely decorative, so a user who prefers
+      // reduced motion should not pay their animation cost.
       this._stopEffect();
       return;
     }
